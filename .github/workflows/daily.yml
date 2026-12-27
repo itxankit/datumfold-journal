@@ -1,0 +1,58 @@
+name: Publish a daily evidence example
+on:
+  schedule:
+    - cron: '30 15 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/daily.yml']
+    branches: [main]
+permissions:
+  contents: write
+concurrency: daily-datumfold
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: true
+      - name: Publish a daily evidence example
+        shell: python
+        run: |
+          import datetime, hashlib, math, struct, subprocess, unicodedata, zlib
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          today = datetime.datetime.now(ZoneInfo('Asia/Kolkata')).date()
+          page = Path('EXAMPLES.md')
+          heading = '## ' + today.isoformat()
+          intro = '# Daily evidence notebook\n\nSmall automated experiments with synthetic data. These illustrate file properties. They do not measure detector accuracy.\n'
+          old = page.read_text() if page.exists() else intro
+          if heading in old.splitlines():
+              raise SystemExit(0)
+          day = today.toordinal()
+          n = 80 + day % 241
+          sample = ('Camera café ' + today.isoformat()).encode()
+          def digest(data):
+              return hashlib.sha256(data).hexdigest()[:12]
+          pixels = bytes((x+y)%256 for y in range(n) for x in range(n))
+          a,b = [zlib.compress(pixels,k) for k in (1,9)]
+          assert zlib.decompress(a)==zlib.decompress(b)
+          alt = unicodedata.normalize('NFD',sample.decode()).encode()
+          rate = 16000
+          tone = [int(12000*math.sin(2*math.pi*440*i/rate)) for i in range(n*16)]
+          pcm = struct.pack('<'+'h'*len(tone),*tone)
+          notes = [
+           f'Image compression — The same {n} × {n} grayscale grid took {len(a)} and {len(b)} bytes at two compression settings. Both unpacked to identical pixels.',
+           f'Text — Two ways of encoding the accent in “café” gave {len(sample)} and {len(alt)} bytes in a dated caption. The caption looks the same. Its SHA-256 prefixes are {digest(sample)} and {digest(alt)}.',
+           f'Audio — A {n} ms test tone at 16 kHz contains {len(tone)} samples. Stored as 16-bit mono PCM it takes {len(pcm)} bytes before headers.',
+           f'Documents — Adding a final newline to a dated caption changed its SHA-256 prefix from {digest(sample)} to {digest(sample+bytes([10]))}. A hash difference alone cannot tell us why a file changed.',
+           f'Video — At 25 frames per second, frame {n} starts at {n/25:.3f} seconds when counting from zero. At 30 it starts at {n/30:.3f}. For variable frame rates, check the recorded timestamps.',
+           f'Voice — In a {n} ms synthetic tone, {sum(abs(v)>9000 for v in tone)} samples would clip at a limit of 9,000. Clipping can happen when recording speech too. It cannot establish who spoke.'
+          ]
+          page.write_text(old.rstrip()+'\n\n'+heading+'\n\n'+notes[day%len(notes)]+'\n')
+          def git(*args):
+              subprocess.run(['git',*args],check=True)
+          git('add','--','EXAMPLES.md')
+          git('-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-m','Add evidence example for '+today.isoformat())
+          git('push','origin','HEAD:main')
