@@ -1,5 +1,7 @@
 # Building Datumfold
 
+[Daily evidence notebook](EXAMPLES.md) · GitHub runs a small experiment with synthetic data each day.
+
 I started Datumfold on 23 November 2026 to answer a question I kept coming back to. When someone sends me a file, what can I actually check about where it came from?
 
 ## The first 35 days
