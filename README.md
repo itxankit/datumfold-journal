@@ -20,3 +20,5 @@ This is a look back. I’ve grouped days where I didn’t keep separate notes.
 - **Days 26–33 · Dec 18–25** — Looked more closely at camera photos, screenshots and JPEG compression. A detector that catches more generated images can also flag more genuine photos.
 - **Day 34 · Dec 26** — Added an optional research check for Arabic and Russian text. The results still need validation.
 - **Day 35 · Dec 27** — Tested a way to drag across the same image crop and compare the original with a noise view. A sharp edge can light up in that view even when nobody has edited the picture. That warning belongs beside the image.
+- **Day 36 · Dec 28** — Tested how resizing and JPEG compression affect image checks. The results showed that catching generated images and avoiding false alarms on real photos remain competing challenges.
+- **Day 37 · Dec 29** — Compared another image model with the earlier reference. It caught more small compressed generated images, but also flagged more genuine camera photos, so the earlier model remains the reference.
