@@ -9,3 +9,7 @@ Documents — Adding a final newline to a dated caption changed its SHA-256 pref
 ## 2026-12-28
 
 Video — At 25 frames per second, frame 188 starts at 7.520 seconds when counting from zero. At 30 it starts at 6.267. For variable frame rates, check the recorded timestamps.
+
+## 2026-12-29
+
+Voice — In a 189 ms synthetic tone, 1404 samples would clip at a limit of 9,000. Clipping can happen when recording speech too. It cannot establish who spoke.
