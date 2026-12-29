@@ -13,3 +13,7 @@ Video — At 25 frames per second, frame 188 starts at 7.520 seconds when counti
 ## 2026-12-29
 
 Voice — In a 189 ms synthetic tone, 1404 samples would clip at a limit of 9,000. Clipping can happen when recording speech too. It cannot establish who spoke.
+
+## 2026-12-30
+
+Image compression — The same 190 × 190 grayscale grid took 1462 and 766 bytes at two compression settings. Both unpacked to identical pixels.
