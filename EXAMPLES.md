@@ -17,3 +17,7 @@ Voice — In a 189 ms synthetic tone, 1404 samples would clip at a limit of 9,00
 ## 2026-12-30
 
 Image compression — The same 190 × 190 grayscale grid took 1462 and 766 bytes at two compression settings. Both unpacked to identical pixels.
+
+## 2026-12-31
+
+Text — Two ways of encoding the accent in “café” gave 23 and 24 bytes in a dated caption. The caption looks the same. Its SHA-256 prefixes are 360aa8a19663 and ff35268fc67c.
