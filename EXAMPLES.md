@@ -21,3 +21,7 @@ Image compression — The same 190 × 190 grayscale grid took 1462 and 766 bytes
 ## 2026-12-31
 
 Text — Two ways of encoding the accent in “café” gave 23 and 24 bytes in a dated caption. The caption looks the same. Its SHA-256 prefixes are 360aa8a19663 and ff35268fc67c.
+
+## 2027-01-01
+
+Audio — A 192 ms test tone at 16 kHz contains 3072 samples. Stored as 16-bit mono PCM it takes 6144 bytes before headers.
