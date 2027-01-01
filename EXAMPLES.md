@@ -25,3 +25,7 @@ Text — Two ways of encoding the accent in “café” gave 23 and 24 bytes in 
 ## 2027-01-01
 
 Audio — A 192 ms test tone at 16 kHz contains 3072 samples. Stored as 16-bit mono PCM it takes 6144 bytes before headers.
+
+## 2027-01-02
+
+Documents — Adding a final newline to a dated caption changed its SHA-256 prefix from 5fe198daf0de to c8d08d078ece. A hash difference alone cannot tell us why a file changed.
